@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="DocMind — AI-powered RAG workspace to upload, index, and query your documents with cited answers." />
+  <title>DocMind — Document Intelligence</title>
+  <script>
+    ; (function () {
+      try {
+        var saved = localStorage.getItem('docmind-theme')
+        var valid = saved === 'night' || saved === 'light' || saved === 'night-light'
+        document.documentElement.setAttribute('data-theme', valid ? saved : 'night')
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'night')
+      }
+    })()
+  </script>
+</head>
+
+<body class="bg-canvas text-content antialiased selection:bg-accent-soft selection:text-accent-on-soft">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

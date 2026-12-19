@@ -3,8 +3,8 @@
 spring:
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5434}/${DB_NAME:docmind}
-    username: ${DB_USER:postgres}
-    password: ${DB_PASSWORD:postgres}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
 
   jpa:
     hibernate:
@@ -15,25 +15,28 @@ spring:
         format_sql: true
 
 
-  #open ai configurations
+  #Groq (Chat) + Local ONNX Transformers (Embeddings)
   ai:
-    openai:
-      api-key: ${OPENAI_API_KEY:demo-key}
-      chat:
-        model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
-        temperature: 0.2
-      embedding:
-        model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    model:
+      chat: openai
+      embedding: transformers
 
+    openai:
+      api-key: ${GROQ_API_KEY}
+      base-url: https://api.groq.com/openai/v1
+      chat:
+        model: openai/gpt-oss-120b
+        temperature: 0.2
 
     vectorstore:
       pgvector:
         index-type: HNSW
         distance-type: COSINE_DISTANCE
-        dimensions: 1536
+        dimensions: 384
         table-name: vector_store
         schema-name: public
         initialize-schema: true
+
   servlet:
     multipart:
       max-file-size: 25MB
@@ -44,8 +47,8 @@ spring:
 #app configurations
 app:
   rag:
-    chunk-size: 700
-#    chunk-overlap: 100
+    chunk-size: 200
+    #    chunk-overlap: 100
     top-k: 5
     similarity-threshold: 0.0
 
@@ -56,7 +59,6 @@ app:
 
 
 #jwt configurations
-
 
 jwt:
   secret: ${JWT_SECRET:sdafasfasfasdhfojhascapfdaDHAfbashfabfashfasbfshfdasfhqf}

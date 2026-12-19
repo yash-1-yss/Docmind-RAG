@@ -1,0 +1,185 @@
+import { useState } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { AlertCircle, ArrowRight, Eye, EyeOff, Loader2 } from 'lucide-react'
+import { extractErrorMessage } from '../api/client'
+import Logo from '../components/Logo'
+import ThemeToggle from '../components/ThemeToggle'
+import { useAuth } from '../context/AuthContext'
+
+export default function LoginPage() {
+  const { isAuthenticated, login } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
+
+  const successMessage = location.state?.registeredMessage || ''
+  const redirectTo = location.state?.from?.pathname || '/'
+
+  if (isAuthenticated) {
+    return <Navigate to={redirectTo} replace />
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setError('')
+
+    const trimmedUsername = username.trim()
+    if (!trimmedUsername || !password) {
+      setError('Please enter both your username and password.')
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      await login({ username: trimmedUsername, password })
+      navigate(redirectTo, { replace: true })
+    } catch (err) {
+      const status = err?.response?.status
+      if (status === 401 || status === 403) {
+        setError('Invalid username or password. Please try again.')
+      } else {
+        setError(extractErrorMessage(err, 'Unable to sign in. Please try again.'))
+      }
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4 py-12">
+      {/* Top-right compact theme toggle */}
+      <div className="fixed right-4 top-4 z-20 sm:right-6 sm:top-6">
+        <ThemeToggle variant="compact" />
+      </div>
+
+      {/* Subtle ambient background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full blur-[120px]"
+        style={{ backgroundColor: 'var(--ambient-glow)' }}
+      />
+
+      <div className="relative w-full max-w-[400px]">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <Logo size="lg" />
+          <h1 className="mt-6 text-2xl font-semibold tracking-tight text-content">
+            Welcome back
+          </h1>
+          <p className="mt-1.5 text-sm text-content-muted">
+            Sign in to query your indexed documents
+          </p>
+        </div>
+
+        <div
+          className="rounded-2xl border border-line bg-elevated-soft p-6 backdrop-blur-xl sm:p-7"
+          style={{ boxShadow: 'var(--shadow-card)' }}
+        >
+          {successMessage && !error && (
+            <div className="mb-5 rounded-xl border border-success-border bg-success-soft px-3.5 py-2.5 text-sm text-success-text">
+              {successMessage}
+            </div>
+          )}
+
+          {error && (
+            <div
+              role="alert"
+              className="mb-5 flex items-start gap-2.5 rounded-xl border border-danger-border bg-danger-soft px-3.5 py-2.5 text-sm text-danger-text"
+            >
+              <AlertCircle
+                size={16}
+                className="mt-0.5 shrink-0 text-danger-dot"
+              />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <div>
+              <label
+                htmlFor="login-username"
+                className="mb-1.5 block text-xs font-medium text-content-secondary"
+              >
+                Username
+              </label>
+              <input
+                id="login-username"
+                name="username"
+                type="text"
+                autoComplete="username"
+                autoFocus
+                required
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter your username"
+                className="w-full rounded-xl border border-line bg-input px-3.5 py-2.5 text-sm text-content placeholder-content-faint outline-none transition focus:border-accent focus:ring-2 focus:ring-accent-ring"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="login-password"
+                className="mb-1.5 block text-xs font-medium text-content-secondary"
+              >
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  id="login-password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full rounded-xl border border-line bg-input py-2.5 pl-3.5 pr-10 text-sm text-content placeholder-content-faint outline-none transition focus:border-accent focus:ring-2 focus:ring-accent-ring"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-content-faint transition hover:text-content-secondary"
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-accent-fg shadow-sm transition hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent-ring disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" />
+                  Signing in...
+                </>
+              ) : (
+                <>
+                  Sign in
+                  <ArrowRight size={16} />
+                </>
+              )}
+            </button>
+          </form>
+        </div>
+
+        <p className="mt-6 text-center text-sm text-content-faint">
+          Don&apos;t have an account?{' '}
+          <Link
+            to="/register"
+            className="font-medium text-accent-text transition hover:text-accent-hover"
+          >
+            Create one
+          </Link>
+        </p>
+      </div>
+    </div>
+  )
+}

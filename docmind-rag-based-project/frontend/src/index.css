@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+/* Semantic color palettes scoped to data-theme */
+:root,
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --bg-canvas: #09090b;
+  --bg-sidebar: #0d0d10;
+  --bg-elevated: #18181b;
+  --bg-elevated-soft: rgba(24, 24, 27, 0.55);
+  --bg-elevated-strong: #27272a;
+  --bg-input: rgba(9, 9, 11, 0.85);
+  --bg-code-block: #09090b;
+  --bg-user-bubble: rgba(99, 102, 241, 0.15);
+  --bg-header: rgba(9, 9, 11, 0.9);
+  --bg-composer: rgba(9, 9, 11, 0.95);
+  --bg-table-hover: rgba(39, 39, 42, 0.35);
+
+  --border-subtle: rgba(39, 39, 42, 0.82);
+  --border-strong: #3f3f46;
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-text: #818cf8;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-border: rgba(99, 102, 241, 0.32);
+  --accent-to: #7c3aed;
+  --accent-fg: #ffffff;
+  --accent-on-soft: #e0e7ff;
+  --accent-ring: rgba(99, 102, 241, 0.25);
+
+  --success-text: #6ee7b7;
+  --success-soft: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.28);
+  --success-dot: #34d399;
+
+  --warning-text: #fbbf24;
+  --warning-dot: #fbbf24;
+
+  --danger-text: #fda4af;
+  --danger-soft: rgba(244, 63, 94, 0.12);
+  --danger-border: rgba(244, 63, 94, 0.3);
+  --danger-dot: #fb7185;
+
+  --scrollbar-thumb: #27272a;
+  --scrollbar-thumb-hover: #3f3f46;
+
+  --ambient-glow: rgba(99, 102, 241, 0.1);
+  --ambient-glow-alt: rgba(139, 92, 246, 0.1);
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 20px 50px -12px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-elevated-soft: #ffffff;
+  --bg-elevated-strong: #f1f5f9;
+  --bg-input: #f8fafc;
+  --bg-code-block: #f1f5f9;
+  --bg-user-bubble: rgba(79, 70, 229, 0.09);
+  --bg-header: rgba(248, 250, 252, 0.92);
+  --bg-composer: rgba(248, 250, 252, 0.96);
+  --bg-table-hover: rgba(241, 245, 249, 0.85);
+
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-faint: #64748b;
+
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-text: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-border: rgba(79, 70, 229, 0.28);
+  --accent-to: #7c3aed;
+  --accent-fg: #ffffff;
+  --accent-on-soft: #312e81;
+  --accent-ring: rgba(79, 70, 229, 0.22);
+
+  --success-text: #047857;
+  --success-soft: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.35);
+  --success-dot: #10b981;
+
+  --warning-text: #b45309;
+  --warning-dot: #f59e0b;
+
+  --danger-text: #be123c;
+  --danger-soft: rgba(244, 63, 94, 0.09);
+  --danger-border: rgba(244, 63, 94, 0.28);
+  --danger-dot: #e11d48;
+
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-thumb-hover: #94a3b8;
+
+  --ambient-glow: rgba(79, 70, 229, 0.07);
+  --ambient-glow-alt: rgba(124, 58, 237, 0.06);
+  --backdrop: rgba(15, 23, 42, 0.35);
+  --shadow-card: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="night-light"] {
+  color-scheme: dark;
+
+  --bg-canvas: #1a1612;
+  --bg-sidebar: #15120e;
+  --bg-elevated: #231e18;
+  --bg-elevated-soft: rgba(35, 30, 24, 0.78);
+  --bg-elevated-strong: #2e271f;
+  --bg-input: rgba(21, 18, 14, 0.88);
+  --bg-code-block: #14100d;
+  --bg-user-bubble: rgba(217, 155, 56, 0.14);
+  --bg-header: rgba(26, 22, 18, 0.92);
+  --bg-composer: rgba(26, 22, 18, 0.96);
+  --bg-table-hover: rgba(46, 39, 31, 0.55);
+
+  --border-subtle: rgba(92, 74, 54, 0.48);
+  --border-strong: #5c4a36;
+
+  --text-primary: #f3e6d3;
+  --text-secondary: #dfd0ba;
+  --text-muted: #b8a48c;
+  --text-faint: #8f7b64;
+
+  --accent: #d99b38;
+  --accent-hover: #e4ad52;
+  --accent-text: #e6b35a;
+  --accent-soft: rgba(217, 155, 56, 0.14);
+  --accent-border: rgba(217, 155, 56, 0.34);
+  --accent-to: #b4692c;
+  --accent-fg: #1a140e;
+  --accent-on-soft: #f6d89e;
+  --accent-ring: rgba(217, 155, 56, 0.28);
+
+  --success-text: #a3c987;
+  --success-soft: rgba(139, 179, 108, 0.13);
+  --success-border: rgba(139, 179, 108, 0.3);
+  --success-dot: #8fb872;
+
+  --warning-text: #eab963;
+  --warning-dot: #d99b38;
+
+  --danger-text: #e89c8a;
+  --danger-soft: rgba(212, 113, 91, 0.14);
+  --danger-border: rgba(212, 113, 91, 0.32);
+  --danger-dot: #d4715b;
+
+  --scrollbar-thumb: #3a3126;
+  --scrollbar-thumb-hover: #4f4234;
+
+  --ambient-glow: rgba(217, 155, 56, 0.09);
+  --ambient-glow-alt: rgba(180, 105, 44, 0.08);
+  --backdrop: rgba(14, 11, 8, 0.65);
+  --shadow-card: 0 20px 50px -12px rgba(8, 6, 4, 0.55);
+}
+
+/* Wire semantic CSS variables into Tailwind v4 tokens */
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-sidebar: var(--bg-sidebar);
+  --color-elevated: var(--bg-elevated);
+  --color-elevated-soft: var(--bg-elevated-soft);
+  --color-elevated-strong: var(--bg-elevated-strong);
+  --color-input: var(--bg-input);
+  --color-code-block: var(--bg-code-block);
+  --color-user-bubble: var(--bg-user-bubble);
+  --color-header: var(--bg-header);
+  --color-composer: var(--bg-composer);
+
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+
+  --color-content: var(--text-primary);
+  --color-content-secondary: var(--text-secondary);
+  --color-content-muted: var(--text-muted);
+  --color-content-faint: var(--text-faint);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-to: var(--accent-to);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-on-soft: var(--accent-on-soft);
+  --color-accent-ring: var(--accent-ring);
+
+  --color-success-text: var(--success-text);
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
+  --color-success-dot: var(--success-dot);
+
+  --color-warning-text: var(--warning-text);
+  --color-warning-dot: var(--warning-dot);
+
+  --color-danger-text: var(--danger-text);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-danger-dot: var(--danger-dot);
+
+  --color-backdrop: var(--backdrop);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  /* Theme-aware scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* Markdown styling for assistant responses */
+.markdown-body {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  overflow-wrap: break-word;
+}
+
+.markdown-body > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body p {
+  margin-top: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.markdown-body h1 {
+  font-size: 1.25rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.1rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.markdown-body h3 {
+  font-size: 1rem;
+}
+
+.markdown-body strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.markdown-body em {
+  color: var(--text-secondary);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.65rem;
+  padding-left: 1.4rem;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+}
+
+.markdown-body li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.markdown-body li::marker {
+  color: var(--text-faint);
+}
+
+.markdown-body a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown-body a:hover {
+  color: var(--accent-hover);
+}
+
+.markdown-body blockquote {
+  margin: 0.75rem 0;
+  padding: 0.35rem 0.9rem;
+  border-left: 2px solid var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--text-secondary);
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: var(--bg-elevated-strong);
+  color: var(--text-primary);
+  padding: 0.15rem 0.38rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--border-strong);
+}
+
+.markdown-body pre {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-code-block);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.825rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1rem 0;
+}
+
+.markdown-body .table-wrapper {
+  overflow-x: auto;
+  margin: 0.85rem 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.markdown-body thead {
+  background-color: var(--bg-elevated-strong);
+}
+
+.markdown-body th {
+  padding: 0.6rem 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.markdown-body td {
+  padding: 0.55rem 0.85rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.markdown-body tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-body tbody tr:hover {
+  background-color: var(--bg-table-hover);
+}
+
+.markdown-body input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 0.4rem;
+}

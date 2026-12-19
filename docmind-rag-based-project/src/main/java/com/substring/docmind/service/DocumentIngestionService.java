@@ -39,6 +39,7 @@ public class DocumentIngestionService {
 
             //1. Text chunking using TokenTextSplitter
 
+
             TokenTextSplitter tokenTextSplitter= TokenTextSplitter.builder()
                     .withChunkSize(appProperties.getRag().getChunkSize())
                     .withMinChunkSizeChars(appProperties.getRag().getMinChunkSizeChars())
@@ -46,9 +47,19 @@ public class DocumentIngestionService {
                     .withMaxNumChunks(appProperties.getRag().getMaxNumChunks())
                     .withKeepSeparator(true)
                     .build();
+            List<Document> cleanedDocs = parsedDocs.stream()
+                    .map(doc -> {
+                        String text = doc.getText() == null ? "" : doc.getText();
+                        String cleaned = text
+                                .replaceAll("[ \\t]+", " ")
+                                .replaceAll(" *\\n *", "\n")
+                                .replaceAll("\\n{3,}", "\n\n")
+                                .trim();
+                        return new Document(cleaned, doc.getMetadata());
+                    })
+                    .toList(); // <-- yeh line add karni hai
 
-
-            List<Document> chunks = tokenTextSplitter.apply(parsedDocs);
+            List<Document> chunks = tokenTextSplitter.apply(cleanedDocs);
             if(chunks.isEmpty()){
                 metadata.setStatus(DocumentStatus.FAILED);
                 metadata.setErrorMessage("Document appears to be empty or unscannable");
