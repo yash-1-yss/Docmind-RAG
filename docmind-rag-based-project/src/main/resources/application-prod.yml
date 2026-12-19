@@ -20,7 +20,7 @@ spring:
   ai:
     model:
       chat: openai
-      embedding: openai
+      embedding: none
 
     openai:
       api-key: ${GROQ_API_KEY}
@@ -29,13 +29,6 @@ spring:
         options:
           model: openai/gpt-oss-120b
           temperature: 0.2
-      embedding:
-        api-key: ${GEMINI_API_KEY}
-        base-url: https://generativelanguage.googleapis.com/v1beta/openai
-        embeddings-path: /embeddings
-        options:
-          model: gemini-embedding-001
-          dimensions: 768
 
     vectorstore:
       pgvector:
