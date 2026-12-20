@@ -1,3 +1,3 @@
 # DOCMIND-RAG
 AI-powered document question-answering system 
-Please add your OKTA configurations in application-dev.yml
+https://docmind-rag-gold.vercel.app/
